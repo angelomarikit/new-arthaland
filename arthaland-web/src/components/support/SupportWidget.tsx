@@ -90,15 +90,29 @@ export function SupportWidget() {
                   <ChevronRight className="size-5 shrink-0 text-title-muted" />
                 </button>
                 <a
-                  href={siteConfig.social.messengerAgent}
+                  href={siteConfig.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-tile flex w-full items-center justify-between px-4 py-4 text-left"
                 >
                   <span>
-                    <span className="block font-medium">Message on Messenger</span>
+                    <span className="block font-medium">Message on WhatsApp</span>
                     <span className="mt-1 block text-sm text-title-muted">
-                      Chat with Mr. Gary Lee (Facebook)
+                      Chat with sales · {siteConfig.contact.salesPhones[0]?.display}
+                    </span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-title-muted" />
+                </a>
+                <a
+                  href={siteConfig.contact.viberUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-tile flex w-full items-center justify-between px-4 py-4 text-left"
+                >
+                  <span>
+                    <span className="block font-medium">Message on Viber</span>
+                    <span className="mt-1 block text-sm text-title-muted">
+                      Same number · opens Viber app when installed
                     </span>
                   </span>
                   <ChevronRight className="size-5 shrink-0 text-title-muted" />

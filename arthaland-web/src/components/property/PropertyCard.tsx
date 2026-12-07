@@ -5,22 +5,17 @@ import type { Development } from '../../domain/development/types'
 type PropertyCardProps = {
   development: Development
   variant?: 'default' | 'featured'
+  /** @deprecated Portfolio grid uses a single landscape frame; kept for legacy call sites */
   imageAspect?: 'portrait' | 'landscape' | 'tall'
 }
 
 export function PropertyCard({
   development,
   variant = 'default',
-  imageAspect = 'portrait',
 }: PropertyCardProps) {
   const isFeatured = variant === 'featured'
   const comingSoon = development.publicationStatus === 'coming_soon'
-  const aspectClass =
-    imageAspect === 'landscape'
-      ? 'aspect-[16/10]'
-      : imageAspect === 'tall'
-        ? 'aspect-[3/4]'
-        : 'aspect-[4/5]'
+  const portfolioAspect = 'aspect-[16/10]'
 
   return (
     <Link
@@ -31,13 +26,13 @@ export function PropertyCard({
         className={`relative overflow-hidden bg-surface-muted ${
           isFeatured
             ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[420px] lg:flex-1'
-            : aspectClass
+            : portfolioAspect
         }`}
       >
         <img
-          src={development.cardImage || development.heroImage}
+          src={development.cardImage || development.coverImage || development.heroImage}
           alt=""
-          className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
+          className="size-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
           loading="lazy"
           decoding="async"
         />

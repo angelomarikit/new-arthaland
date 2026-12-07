@@ -70,7 +70,7 @@ export function AdminContentGuidePage() {
         <section>
           <h2 className="text-lg font-medium">5. Messenger &amp; inquiries</h2>
           <p className="mt-2 text-title-muted">
-            Help widget → <strong>Message on Messenger</strong> (Gary Lee). Form submissions →{' '}
+            Help widget → <strong>WhatsApp / Viber</strong> (0927 372 2697). Form submissions →{' '}
             <Link to="/admin/inquiries" className="underline">Inquiries</Link>.
           </p>
         </section>

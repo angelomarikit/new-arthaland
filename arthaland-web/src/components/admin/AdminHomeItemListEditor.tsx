@@ -25,6 +25,7 @@ type AdminHomeItemListEditorProps<T extends ItemBase> = {
   renderExtraFields?: (item: T, onPatch: (patch: Partial<T>) => void) => ReactNode
   addLabel?: string
   onUploadError?: (message: string | null) => void
+  defaultNewItemFields?: Partial<T>
 }
 
 export function AdminHomeItemListEditor<T extends ItemBase>({
@@ -35,6 +36,7 @@ export function AdminHomeItemListEditor<T extends ItemBase>({
   renderExtraFields,
   addLabel = 'Add image',
   onUploadError,
+  defaultNewItemFields,
 }: AdminHomeItemListEditorProps<T>) {
   const itemsRef = useRef(items)
   itemsRef.current = items
@@ -93,10 +95,11 @@ export function AdminHomeItemListEditor<T extends ItemBase>({
       const next = {
         id: crypto.randomUUID(),
         imageUrl: mediaPublicUrl(media),
-        caption: 'New photo',
+        caption: '',
         displayOrder: itemsRef.current.length,
         published: true,
         mediaId: media.id,
+        ...defaultNewItemFields,
       } as T
       setItems([...itemsRef.current, next])
       return
@@ -183,9 +186,11 @@ export function AdminHomeItemListEditor<T extends ItemBase>({
             <div className="min-w-0 flex-1 space-y-2">
                 <label className="block text-xs">
                   Caption
-                  <input
+                  <textarea
+                    rows={2}
                     value={item.caption}
                     onChange={(e) => patchItem(item.id, { caption: e.target.value } as Partial<T>)}
+                    placeholder="Supporting line under the heading"
                     className="mt-1 w-full rounded-lg border border-border px-2 py-1 text-sm"
                   />
                 </label>

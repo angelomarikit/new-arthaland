@@ -21,6 +21,9 @@ export type HomeGalleryItem = {
 export type HomeLifestyleItem = {
   id: string
   imageUrl: string
+  /** Short benefit title shown under each image */
+  heading?: string
+  /** Supporting line — what ARTHALAND delivers in this scene */
   caption: string
   /** large = primary tile; standard = secondary */
   layout: 'large' | 'standard'

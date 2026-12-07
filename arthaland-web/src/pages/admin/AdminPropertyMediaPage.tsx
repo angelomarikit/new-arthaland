@@ -82,7 +82,9 @@ export function AdminPropertyMediaPage() {
         ).
       </p>
       <p className="mt-2 max-w-2xl text-sm text-title-muted">
-        Hero image → Overview. Certifications → Certifications screen (not gallery).
+        Hero image → property detail hero. <strong>Set as portfolio card (cover)</strong> → image on
+        the Properties page grid (/properties). Use a <strong>horizontal 16:9</strong> photo (not
+        tall posters). Certifications → Certifications screen (not gallery).
       </p>
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
 
@@ -364,7 +366,7 @@ function GalleryMediaRow({
               await reload()
             }}
           >
-            Set as cover
+            Set as portfolio card (cover)
           </button>
           <button
             type="button"

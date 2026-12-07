@@ -147,13 +147,10 @@ export function PropertiesPage() {
               </p>
             </div>
           ) : (
-            <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-16">
-              {gridItems.map((development, index) => (
+            <div className="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14">
+              {gridItems.map((development) => (
                 <FadeInWhenVisible key={development.slug}>
-                  <PropertyCard
-                    development={development}
-                    imageAspect={index % 3 === 1 ? 'landscape' : 'portrait'}
-                  />
+                  <PropertyCard development={development} />
                 </FadeInWhenVisible>
               ))}
             </div>

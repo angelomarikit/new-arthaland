@@ -12,11 +12,11 @@ export function FeaturedDevelopmentSpotlight({
   return (
     <article className="group relative overflow-hidden bg-ink text-surface">
       <div className="grid lg:grid-cols-12">
-        <div className="relative aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[480px]">
+        <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
           <img
-            src={development.heroImage}
+            src={development.cardImage || development.heroImage}
             alt=""
-            className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
+            className="absolute inset-0 size-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transition-none"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink/30 to-transparent lg:hidden" />

@@ -45,5 +45,5 @@ export const sectionImages = {
 } as const
 
 export const socialLinks = {
-  facebook: 'https://www.facebook.com/arthaland',
+  facebook: 'https://www.facebook.com/profile.php?id=61588072760527',
 } as const

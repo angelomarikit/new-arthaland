@@ -49,24 +49,37 @@ export function LifestyleEditorialSection() {
             'Editorial glimpses from verified ARTHALAND project photography — interiors, landscapes, and residential facades.'}
         </p>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-12 lg:gap-8">
-          {items.map((layer) => (
-            <div key={layer.id} className={layoutClass(layer.layout)}>
-              <ImageMaskReveal
-                delay={layer.animationDelay ?? 0}
-                className="aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[320px]"
-              >
-                <img
-                  src={layer.imageUrl}
-                  alt=""
-                  className="size-full object-cover object-center"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </ImageMaskReveal>
-              <p className="text-eyebrow mt-3 text-title-muted">{layer.caption}</p>
-            </div>
-          ))}
+        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-8">
+          {items.map((layer) => {
+            const heading = layer.heading?.trim() || layer.caption?.trim()
+            const caption = layer.heading?.trim() ? layer.caption?.trim() : ''
+            return (
+              <div key={layer.id} className={layoutClass(layer.layout)}>
+                <ImageMaskReveal
+                  delay={layer.animationDelay ?? 0}
+                  className="aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[320px]"
+                >
+                  <img
+                    src={layer.imageUrl}
+                    alt={heading || 'ARTHALAND lifestyle'}
+                    className="size-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </ImageMaskReveal>
+                {heading ? (
+                  <h3 className="mt-4 text-lg font-medium tracking-tight text-ink md:mt-5 md:text-xl">
+                    {heading}
+                  </h3>
+                ) : null}
+                {caption ? (
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-title-muted md:text-base">
+                    {caption}
+                  </p>
+                ) : null}
+              </div>
+            )
+          })}
         </div>
       </Container>
     </section>

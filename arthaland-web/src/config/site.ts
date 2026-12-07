@@ -13,10 +13,7 @@ export const siteConfig = {
       'ARTHALAND — Exceptional spaces for a better tomorrow. Residential, commercial, and sustainable developments.',
   },
   social: {
-    facebook: 'https://www.facebook.com/arthaland',
-    /** Sales agent — opens Facebook Messenger */
-    messengerAgent: 'https://m.me/GaryElipeLee',
-    messengerAgentProfile: 'https://www.facebook.com/GaryElipeLee',
+    facebook: 'https://www.facebook.com/profile.php?id=61588072760527',
   },
   /** Property sales team — shown on Contact, footer, widget, FAQ */
   contact: {
@@ -25,6 +22,11 @@ export const siteConfig = {
       { display: '0927 372 2697', tel: '+639273722697' },
       { display: '0918 902 8888', tel: '+639189028888' },
     ],
+    /** Opens WhatsApp chat with primary sales line (visible number for callbacks) */
+    whatsappUrl:
+      'https://wa.me/639273722697?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20ARTHALAND%20properties.',
+    /** Viber deep link — same number; opens app on mobile when installed */
+    viberUrl: 'viber://chat?number=639273722697',
   },
   nav: {
     primary: [

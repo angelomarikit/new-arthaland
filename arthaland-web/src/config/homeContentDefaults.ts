@@ -68,7 +68,9 @@ export const defaultHomeLifestyleItems: HomeLifestyleItem[] = [
   {
     id: 'l1',
     imageUrl: sectionImages.lifestyleInterior,
-    caption: 'Lucima · Living spaces',
+    heading: 'Refined interiors & everyday comfort',
+    caption:
+      'Residences designed for calm, natural light, and durable finishes — spaces where daily life feels elevated.',
     layout: 'large',
     displayOrder: 0,
     published: true,
@@ -77,7 +79,9 @@ export const defaultHomeLifestyleItems: HomeLifestyleItem[] = [
   {
     id: 'l2',
     imageUrl: sectionImages.lifestyleExterior,
-    caption: 'Una · Sevina Park',
+    heading: 'Architecture with lasting presence',
+    caption:
+      'Distinct facades and thoughtful streetscapes that signal quality before you step inside.',
     layout: 'standard',
     displayOrder: 1,
     published: true,
@@ -86,7 +90,9 @@ export const defaultHomeLifestyleItems: HomeLifestyleItem[] = [
   {
     id: 'l3',
     imageUrl: sectionImages.lifestyleWellness,
-    caption: 'Liv · Wellness-led living',
+    heading: 'Wellness-led communities',
+    caption:
+      'Green settings, fresh air, and amenities that support healthier routines for residents and families.',
     layout: 'standard',
     displayOrder: 2,
     published: true,

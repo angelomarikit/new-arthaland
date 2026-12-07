@@ -43,7 +43,9 @@ export function AdminLifestyleManagementPage() {
       <AdminBreadcrumbs items={[{ label: 'Lifestyle management' }]} />
       <h1 className="text-2xl font-medium">Homepage lifestyle</h1>
       <p className="mt-2 text-sm text-title-muted">
-        Editorial lifestyle grid below sustainability on the homepage.
+        Editorial lifestyle grid below sustainability on the homepage. Each image supports a{' '}
+        <strong className="font-medium text-ink">heading</strong> (client benefit) and a{' '}
+        <strong className="font-medium text-ink">caption</strong> (short supporting line).
       </p>
       <Link to="/#lifestyle" target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm underline">
         Preview lifestyle section
@@ -97,7 +99,22 @@ export function AdminLifestyleManagementPage() {
           pageSectionId={sectionId || undefined}
           onUploadError={setUploadError}
           addLabel="Upload lifestyle image"
+          defaultNewItemFields={{
+            heading: 'What ARTHALAND offers',
+            layout: 'standard',
+            animationDelay: 0,
+          }}
           renderExtraFields={(item, onPatch) => (
+            <>
+              <label className="block text-xs">
+                Heading (benefit title)
+                <input
+                  value={item.heading ?? ''}
+                  onChange={(e) => onPatch({ heading: e.target.value })}
+                  placeholder="e.g. Wellness-led communities"
+                  className="mt-1 w-full rounded-lg border border-border px-2 py-1 text-sm"
+                />
+              </label>
             <label className="block text-xs">
               Layout
               <select
@@ -113,6 +130,7 @@ export function AdminLifestyleManagementPage() {
                 <option value="standard">Standard tile</option>
               </select>
             </label>
+            </>
           )}
         />
 

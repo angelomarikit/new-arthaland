@@ -65,7 +65,7 @@ export function homePageEditSections(): AdminSectionLink[] {
       publicLabel: 'Lifestyle photo grid',
       editHref: '/admin/lifestyle',
       previewHref: '/#lifestyle',
-      help: 'Upload images, drag to reorder, Save lifestyle section.',
+      help: 'Per image: heading (benefit), caption, layout. Save lifestyle section after edits.',
     },
     {
       id: 'gallery',
