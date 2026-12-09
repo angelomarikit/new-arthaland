@@ -25,7 +25,7 @@ export type HomeLifestyleItem = {
   heading?: string
   /** Supporting line — what ARTHALAND delivers in this scene */
   caption: string
-  /** large = primary tile; standard = secondary */
+  /** large = full-width banner (full graphic visible); standard = half-width on desktop */
   layout: 'large' | 'standard'
   displayOrder: number
   published: boolean

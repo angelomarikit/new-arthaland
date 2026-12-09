@@ -126,8 +126,8 @@ export function AdminLifestyleManagementPage() {
                 }
                 className="mt-1 w-full rounded-lg border border-border px-2 py-1 text-sm"
               >
-                <option value="large">Large tile</option>
-                <option value="standard">Standard tile</option>
+                <option value="large">Full-width banner (best for wide graphics)</option>
+                <option value="standard">Half-width card (desktop)</option>
               </select>
             </label>
             </>

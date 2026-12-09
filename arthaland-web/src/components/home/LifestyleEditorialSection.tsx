@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap } from '../../animation/gsapSetup'
 import { motionDuration, motionEase } from '../../animation/motionTokens'
 import { useGsapScope } from '../../animation/useGsapScope'
+import type { HomeLifestyleItem } from '../../domain/home/types'
 import { Container } from '../ui/Container'
 import { Eyebrow } from '../ui/Eyebrow'
 import { ImageMaskReveal } from '../motion/ImageMaskReveal'
@@ -9,10 +10,33 @@ import { usePageSection } from '../../contexts/PageContentContext'
 import type { LifestyleSectionContent } from '../../domain/home/types'
 import { useHomeLifestyleItems } from '../../hooks/useHomeLifestyleItems'
 
-function layoutClass(layout: 'large' | 'standard') {
-  return layout === 'large'
-    ? 'lg:col-span-7 lg:row-span-2'
-    : 'lg:col-span-5'
+function itemGridClass(layout: HomeLifestyleItem['layout']) {
+  return layout === 'large' ? 'col-span-12' : 'col-span-12 md:col-span-6'
+}
+
+function LifestyleBannerImage({ item, isBanner }: { item: HomeLifestyleItem; isBanner: boolean }) {
+  const heading = item.heading?.trim() || item.caption?.trim()
+  const maxH = isBanner
+    ? 'max-h-[min(58vh,520px)]'
+    : 'max-h-[min(44vh,380px)]'
+
+  return (
+    <ImageMaskReveal
+      delay={item.animationDelay ?? 0}
+      fitContent
+      className="w-full border border-border bg-surface-muted/25"
+    >
+      <div className="flex w-full items-center justify-center px-3 py-4 sm:px-5 sm:py-6">
+        <img
+          src={item.imageUrl}
+          alt={heading || 'ARTHALAND lifestyle'}
+          className={`mx-auto block h-auto w-full ${maxH} object-contain object-center`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </ImageMaskReveal>
+  )
 }
 
 export function LifestyleEditorialSection() {
@@ -49,35 +73,26 @@ export function LifestyleEditorialSection() {
             'Editorial glimpses from verified ARTHALAND project photography — interiors, landscapes, and residential facades.'}
         </p>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-16 grid grid-cols-12 gap-10 md:gap-x-8 md:gap-y-12">
           {items.map((layer) => {
             const heading = layer.heading?.trim() || layer.caption?.trim()
             const caption = layer.heading?.trim() ? layer.caption?.trim() : ''
+            const isBanner = layer.layout === 'large'
+
             return (
-              <div key={layer.id} className={layoutClass(layer.layout)}>
-                <ImageMaskReveal
-                  delay={layer.animationDelay ?? 0}
-                  className="aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[320px]"
-                >
-                  <img
-                    src={layer.imageUrl}
-                    alt={heading || 'ARTHALAND lifestyle'}
-                    className="size-full object-cover object-center"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </ImageMaskReveal>
+              <article key={layer.id} className={itemGridClass(layer.layout)}>
+                <LifestyleBannerImage item={layer} isBanner={isBanner} />
                 {heading ? (
                   <h3 className="mt-4 text-lg font-medium tracking-tight text-ink md:mt-5 md:text-xl">
                     {heading}
                   </h3>
                 ) : null}
                 {caption ? (
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-title-muted md:text-base">
+                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-title-muted md:text-base">
                     {caption}
                   </p>
                 ) : null}
-              </div>
+              </article>
             )
           })}
         </div>
