@@ -16,26 +16,31 @@ function itemGridClass(layout: HomeLifestyleItem['layout']) {
 
 function LifestyleBannerImage({ item, isBanner }: { item: HomeLifestyleItem; isBanner: boolean }) {
   const heading = item.heading?.trim() || item.caption?.trim()
-  const maxH = isBanner
-    ? 'max-h-[min(58vh,520px)]'
-    : 'max-h-[min(44vh,380px)]'
+  /** Desktop caps height; mobile shows full graphic height (no crop). */
+  const maxHDesktop = isBanner
+    ? 'md:max-h-[min(58vh,520px)]'
+    : 'md:max-h-[min(44vh,400px)]'
 
   return (
-    <ImageMaskReveal
-      delay={item.animationDelay ?? 0}
-      fitContent
-      className="w-full border border-border bg-surface-muted/25"
+    <div
+      className="w-full max-md:relative max-md:left-1/2 max-md:w-screen max-md:max-w-[100vw] max-md:-translate-x-1/2"
     >
-      <div className="flex w-full items-center justify-center px-3 py-4 sm:px-5 sm:py-6">
-        <img
-          src={item.imageUrl}
-          alt={heading || 'ARTHALAND lifestyle'}
-          className={`mx-auto block h-auto w-full ${maxH} object-contain object-center`}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    </ImageMaskReveal>
+      <ImageMaskReveal
+        delay={item.animationDelay ?? 0}
+        fitContent
+        className="w-full border border-border bg-surface-muted/25 max-md:border-x-0"
+      >
+        <div className="flex w-full items-center justify-center px-2 py-3 sm:px-5 sm:py-6">
+          <img
+            src={item.imageUrl}
+            alt={heading || 'ARTHALAND lifestyle'}
+            className={`mx-auto block h-auto w-full max-w-full object-contain object-center ${maxHDesktop}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </ImageMaskReveal>
+    </div>
   )
 }
 

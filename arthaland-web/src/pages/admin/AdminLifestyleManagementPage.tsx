@@ -45,7 +45,9 @@ export function AdminLifestyleManagementPage() {
       <p className="mt-2 text-sm text-title-muted">
         Editorial lifestyle grid below sustainability on the homepage. Each image supports a{' '}
         <strong className="font-medium text-ink">heading</strong> (client benefit) and a{' '}
-        <strong className="font-medium text-ink">caption</strong> (short supporting line).
+        <strong className="font-medium text-ink">caption</strong> (short supporting line).{' '}
+        <strong className="font-medium text-ink">Upload wide graphics (16∶9, min 1200px wide)</strong>{' '}
+        — mobile shows the full image edge-to-edge without cropping.
       </p>
       <Link to="/#lifestyle" target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm underline">
         Preview lifestyle section

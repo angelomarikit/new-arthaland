@@ -57,7 +57,7 @@ export function SectionImageBlock({
       <img
         src={src}
         alt={alt}
-        className={`mx-auto block h-auto w-full max-h-[min(52vh,480px)] ${
+        className={`mx-auto block h-auto w-full max-w-full md:max-h-[min(52vh,480px)] ${
           isCover ? 'object-cover' : 'object-contain'
         } object-center`}
         style={{ objectPosition: position }}
