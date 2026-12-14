@@ -16,30 +16,45 @@ function itemGridClass(layout: HomeLifestyleItem['layout']) {
 
 function LifestyleBannerImage({ item, isBanner }: { item: HomeLifestyleItem; isBanner: boolean }) {
   const heading = item.heading?.trim() || item.caption?.trim()
-  /** Desktop caps height; mobile shows full graphic height (no crop). */
   const maxHDesktop = isBanner
-    ? 'md:max-h-[min(58vh,520px)]'
-    : 'md:max-h-[min(44vh,400px)]'
+    ? 'md:max-h-[min(72vh,680px)]'
+    : 'md:max-h-[min(52vh,460px)]'
+
+  const imgClass = `block h-auto w-full object-contain object-center ${maxHDesktop}`
 
   return (
-    <div
-      className="w-full max-md:relative max-md:left-1/2 max-md:w-screen max-md:max-w-[100vw] max-md:-translate-x-1/2"
-    >
-      <ImageMaskReveal
-        delay={item.animationDelay ?? 0}
-        fitContent
-        className="w-full border border-border bg-surface-muted/25 max-md:border-x-0"
-      >
-        <div className="flex w-full items-center justify-center px-2 py-3 sm:px-5 sm:py-6">
-          <img
-            src={item.imageUrl}
-            alt={heading || 'ARTHALAND lifestyle'}
-            className={`mx-auto block h-auto w-full max-w-full object-contain object-center ${maxHDesktop}`}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </ImageMaskReveal>
+    <div className="md:w-full">
+      {/* Mobile: edge-to-edge graphic, no frame — entire image visible */}
+      <div className="bleed-viewport bg-surface md:hidden">
+        <img
+          src={item.imageUrl}
+          alt={heading || 'ARTHALAND lifestyle'}
+          className={imgClass}
+          loading="lazy"
+          decoding="async"
+          sizes="100vw"
+        />
+      </div>
+
+      {/* Desktop: editorial frame + reveal */}
+      <div className="hidden md:block">
+        <ImageMaskReveal
+          delay={item.animationDelay ?? 0}
+          fitContent
+          className="w-full border border-border bg-surface-muted/25"
+        >
+          <div className="flex w-full items-center justify-center px-5 py-6">
+            <img
+              src={item.imageUrl}
+              alt={heading || 'ARTHALAND lifestyle'}
+              className={imgClass}
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 768px) 720px"
+            />
+          </div>
+        </ImageMaskReveal>
+      </div>
     </div>
   )
 }
@@ -64,7 +79,7 @@ export function LifestyleEditorialSection() {
   )
 
   return (
-    <section ref={ref} className="bg-surface py-24 md:py-32" id="lifestyle">
+    <section ref={ref} className="overflow-x-clip bg-surface py-16 md:py-32" id="lifestyle">
       <Container className="section-x">
         <Eyebrow>{copy.eyebrow ?? 'Lifestyle'}</Eyebrow>
         <h2
@@ -73,22 +88,23 @@ export function LifestyleEditorialSection() {
         >
           {copy.title ?? 'Spaces shaped for calm, light, and longevity'}
         </h2>
-        <p className="mt-8 max-w-xl text-title-muted whitespace-pre-line">
+        <p className="mt-6 max-w-xl text-title-muted whitespace-pre-line md:mt-8">
           {copy.body ??
             'Editorial glimpses from verified ARTHALAND project photography — interiors, landscapes, and residential facades.'}
         </p>
 
-        <div className="mt-16 grid grid-cols-12 gap-10 md:gap-x-8 md:gap-y-12">
+        <div className="mt-10 grid grid-cols-12 gap-8 md:mt-16 md:gap-x-8 md:gap-y-12">
           {items.map((layer) => {
             const heading = layer.heading?.trim() || layer.caption?.trim()
             const caption = layer.heading?.trim() ? layer.caption?.trim() : ''
             const isBanner = layer.layout === 'large'
-
             return (
               <article key={layer.id} className={itemGridClass(layer.layout)}>
                 <LifestyleBannerImage item={layer} isBanner={isBanner} />
                 {heading ? (
-                  <h3 className="mt-4 text-lg font-medium tracking-tight text-ink md:mt-5 md:text-xl">
+                  <h3
+                    className={`mt-4 text-lg font-medium tracking-tight text-ink md:mt-5 md:text-xl ${isBanner ? 'hidden md:block' : ''}`}
+                  >
                     {heading}
                   </h3>
                 ) : null}

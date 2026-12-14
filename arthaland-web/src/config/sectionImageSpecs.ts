@@ -17,10 +17,10 @@ const defaultSpec: SectionImageSpec = {
 const specs: Record<string, SectionImageSpec> = {
   'home/lifestyle-item': {
     label: 'Lifestyle banner graphic',
-    pixels: '1200 × 675 px min (upload 1600 × 900 for sharp mobile)',
-    ratio: '16∶9 wide landscape',
+    pixels: '1080 × 1350 px min for phones (upload 1200×1500+ for sharp text)',
+    ratio: '4∶5 portrait or 16∶9 landscape — phones show full image edge-to-edge',
     notes:
-      'Full-width banners on phones — use wide graphics with text baked in; layout “Full-width banner” in Lifestyle admin.',
+      'Use layout “Full-width banner”. Graphics with headline in the file: mobile stretches to full screen width (no crop). Prefer tall or wide assets with safe margins; not tiny centered logos.',
   },
   'home/services-preview': {
     label: 'Services carousel (home dark band)',

@@ -5,6 +5,7 @@ import { AdminHomeItemListEditor } from '../../components/admin/AdminHomeItemLis
 import { defaultHomeLifestyleItems } from '../../config/homeContentDefaults'
 import type { HomeLifestyleItem, LifestyleSectionContent } from '../../domain/home/types'
 import { loadLifestyleSection, saveLifestyleSection } from '../../lib/cms/homeSectionsApi'
+import { clearPageSectionsCache } from '../../lib/cms/pageContentSessionCache'
 
 export function AdminLifestyleManagementPage() {
   const [content, setContent] = useState<LifestyleSectionContent>({})
@@ -29,6 +30,7 @@ export function AdminLifestyleManagementPage() {
     try {
       const id = await saveLifestyleSection({ ...content, items }, published, sectionId || undefined)
       setSectionId(id)
+      clearPageSectionsCache('home')
       setSaved(true)
       setDirty(false)
       setUploadError(null)

@@ -144,6 +144,14 @@
     padding-right: max(var(--spacing-gutter-mobile), env(safe-area-inset-right, 0px));
   }
 
+  /** Full viewport width inside a padded/max-width parent (homepage lifestyle banners). */
+  .bleed-viewport {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+
   /** Fixed UI (help widget, etc.) — clear home indicator on phones */
   .fixed-safe-bottom {
     bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
