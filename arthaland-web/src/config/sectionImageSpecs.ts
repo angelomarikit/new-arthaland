@@ -31,9 +31,10 @@ const specs: Record<string, SectionImageSpec> = {
   },
   'services/hero': {
     label: 'Services page hero background',
-    pixels: '1920 × 1080 px min',
-    ratio: '16∶9 landscape',
-    notes: 'Full-bleed banner; edges may crop slightly on mobile — keep subject centered.',
+    pixels: '1920 × 1080 px (photo) or 1920 × 720 px (wide banner graphic)',
+    ratio: '16∶9 photo · ~8∶3 wide if using “Show full image”',
+    notes:
+      'Plain photos: use Image fit “Fill frame (cover)” — no text inside the image. Marketing graphics with icons/text: use “Show full image (no crop)” and upload a wide file (1920×720–900px). Leave headline fields blank if the graphic already includes the title.',
   },
   'services/property-consultation': {
     label: 'Property consultation block',
