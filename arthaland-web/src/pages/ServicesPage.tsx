@@ -58,12 +58,21 @@ export function ServicesPage() {
     'Every Step of the Way.',
   ])
   const heroSrc = hero.imageUrl ?? sectionImages.servicesHero
-  const heroFit = hero.imageObjectFit ?? 'cover'
+  const heroUsesCustomImage = Boolean(hero.imageUrl?.trim())
+  const heroFit =
+    hero.imageObjectFit ?? (heroUsesCustomImage ? 'contain' : 'cover')
   const heroPosition = hero.imageObjectPosition ?? 'center center'
   const heroShowsFullGraphic = heroFit === 'contain'
-  const heroHasCmsCopy = Boolean(
-    hero.eyebrow?.trim() || hero.title?.trim() || hero.subtitle?.trim() || hero.body?.trim(),
-  )
+  /** Custom wide graphics already include headline copy — avoid duplicating defaults. */
+  const heroShowsBelowCopy =
+    heroShowsFullGraphic &&
+    !heroUsesCustomImage &&
+    Boolean(
+      hero.eyebrow?.trim() ||
+        hero.title?.trim() ||
+        hero.subtitle?.trim() ||
+        hero.body?.trim(),
+    )
   const cmsByBlock = [consultation, discovery, selection, viewings]
 
   return (
@@ -71,15 +80,18 @@ export function ServicesPage() {
       <SiteHeader embedded />
       <section
         className={`hero-under-header relative overflow-hidden bg-ink text-surface ${
-          heroShowsFullGraphic ? 'min-h-0 pb-0' : 'min-h-[58vh] md:min-h-[62vh]'
+          heroShowsFullGraphic ? 'min-h-0' : 'min-h-[58vh] md:min-h-[62vh]'
         }`}
       >
         {heroShowsFullGraphic ? (
-          <div className="hero-under-header relative w-full bg-ink pt-[var(--site-header-h)]">
+          <div
+            className="relative flex w-full items-center justify-center bg-ink pt-[var(--site-header-h)]"
+            style={{ minHeight: 'calc(100svh - var(--site-header-h))' }}
+          >
             <img
               src={heroSrc}
               alt=""
-              className="mx-auto block h-auto w-full max-w-[100vw] object-contain object-center"
+              className="block h-auto max-h-[calc(100svh-var(--site-header-h))] w-full max-w-[100vw] object-contain object-center"
               style={{ objectPosition: heroPosition }}
               fetchPriority="high"
               decoding="async"
@@ -95,41 +107,46 @@ export function ServicesPage() {
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/30" />
-          </>
-        )}
-        <Container
-          className={`section-x relative flex flex-col ${
-            heroShowsFullGraphic
-              ? 'pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent pb-10 pt-24 md:pb-14'
-              : 'min-h-[58vh] justify-end pb-16 pt-32 md:min-h-[62vh] md:pb-20'
-          }`}
-        >
-          {(!heroShowsFullGraphic || heroHasCmsCopy) && (
-            <>
+            <Container className="section-x relative flex min-h-[58vh] flex-col justify-end pb-16 pt-32 md:min-h-[62vh] md:pb-20">
               {hero.eyebrow?.trim() ? (
                 <Eyebrow dark>{hero.eyebrow}</Eyebrow>
-              ) : !heroShowsFullGraphic ? (
+              ) : (
                 <Eyebrow dark>Services</Eyebrow>
-              ) : null}
-              {(hero.title?.trim() || !heroShowsFullGraphic) && (
-                <h1 className="text-display-l mt-5 max-w-[14ch] animate-fade-up">
-                  {heroLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </h1>
               )}
-              {(hero.subtitle?.trim() || hero.body?.trim() || !heroShowsFullGraphic) && (
-                <p className="mt-6 max-w-xl text-lg text-surface/80 animate-fade-up animation-delay-150 whitespace-pre-line">
-                  {hero.subtitle ??
-                    hero.body ??
-                    'How the ARTHALAND sales team supports buyers exploring verified developments — from first questions through viewing coordination.'}
-                </p>
-              )}
-            </>
-          )}
-        </Container>
+              <h1 className="text-display-l mt-5 max-w-[14ch] animate-fade-up">
+                {heroLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-surface/80 animate-fade-up animation-delay-150 whitespace-pre-line">
+                {hero.subtitle ??
+                  hero.body ??
+                  'How the ARTHALAND sales team supports buyers exploring verified developments — from first questions through viewing coordination.'}
+              </p>
+            </Container>
+          </>
+        )}
+        {heroShowsBelowCopy ? (
+          <Container className="section-x border-t border-surface/10 bg-ink pb-12 pt-10 md:pb-14 md:pt-12">
+            {hero.eyebrow?.trim() ? <Eyebrow dark>{hero.eyebrow}</Eyebrow> : null}
+            {hero.title?.trim() ? (
+              <h1 className="text-display-m mt-5 max-w-[20ch]">
+                {heroLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h1>
+            ) : null}
+            {hero.subtitle?.trim() || hero.body?.trim() ? (
+              <p className="mt-5 max-w-xl text-lg text-surface/80 whitespace-pre-line">
+                {hero.subtitle ?? hero.body}
+              </p>
+            ) : null}
+          </Container>
+        ) : null}
       </section>
 
       {serviceSections.map((block, index) => {

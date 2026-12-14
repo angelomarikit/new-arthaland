@@ -34,7 +34,7 @@ const specs: Record<string, SectionImageSpec> = {
     pixels: '1920 × 1080 px (photo) or 1920 × 720 px (wide banner graphic)',
     ratio: '16∶9 photo · ~8∶3 wide if using “Show full image”',
     notes:
-      'Plain photos: use Image fit “Fill frame (cover)” — no text inside the image. Marketing graphics with icons/text: use “Show full image (no crop)” and upload a wide file (1920×720–900px). Leave headline fields blank if the graphic already includes the title.',
+      'Marketing graphics (icons + title in the file): use “Show full image (no crop)” and upload 1920×720–900px wide JPG/WebP — the hero fills the screen width/height without cropping; site headline is hidden when you upload a custom hero. Plain photos: use “Fill frame (cover)”.',
   },
   'services/property-consultation': {
     label: 'Property consultation block',
