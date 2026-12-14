@@ -26,6 +26,12 @@ export function AdminHomeServicesPreviewEditor({ items, pageSectionId, onChange 
       <div>
         <h2 className="text-sm font-medium">Service slides (homepage dark band)</h2>
         <p className="mt-2 text-xs leading-relaxed text-title-muted">{specHint}</p>
+        <p className="mt-2 text-xs text-title-muted">
+          Public preview:{' '}
+          <a href="/#services" target="_blank" rel="noreferrer" className="underline">
+            Homepage → Services section
+          </a>
+        </p>
       </div>
       {rows.map((row, index) => (
         <div key={index} className="space-y-3 rounded-xl border border-border bg-surface p-4">

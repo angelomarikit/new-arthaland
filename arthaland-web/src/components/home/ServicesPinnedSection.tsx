@@ -28,7 +28,7 @@ const defaultServiceCopy = [
   },
 ] as const
 
-/** Static services block — no scroll pin/scrub (was causing jank with Lenis). */
+/** Homepage services dark band — CMS: home / services-preview */
 export function ServicesPinnedSection() {
   const copy = usePageSection('services-preview')
   const services = useMemo(() => {
@@ -44,7 +44,8 @@ export function ServicesPinnedSection() {
   }, [copy.serviceItems])
 
   const [active, setActive] = useState(0)
-  const current = services[Math.min(active, services.length - 1)]!
+  const safeActive = Math.min(active, Math.max(0, services.length - 1))
+  const current = services[safeActive]!
 
   return (
     <section className="bg-ink text-surface" id="services">
@@ -55,69 +56,83 @@ export function ServicesPinnedSection() {
         </h2>
         <p className="mt-4 max-w-xl text-sm text-[#bababa] whitespace-pre-line">
           {copy.body ??
-            'Service categories are proposed for this channel — confirm scope with the client before publishing as commitments.'}
+            'Service consultation, development information, viewing coordination, and buying guidance.'}
         </p>
       </Container>
 
-      <div className="section-x pb-20 pt-12 md:pb-28 md:pt-16">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[16/10] w-full overflow-hidden border border-border-on-dark bg-ink-soft max-lg:order-2">
-            {services.map((s, i) => (
-              <img
-                key={s.title}
-                src={s.image}
-                alt=""
-                className={`absolute inset-0 m-auto max-h-[92%] max-w-[96%] object-contain object-center transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}
-                loading={i === 0 ? 'eager' : 'lazy'}
-              />
-            ))}
-          </div>
+      <div className="section-x pb-20 pt-10 md:pb-28 md:pt-16">
+        <div className="mb-6 flex gap-2 md:mb-8" role="tablist" aria-label="Services">
+          {services.map((s, i) => (
+            <button
+              key={s.title}
+              type="button"
+              role="tab"
+              aria-selected={i === safeActive}
+              onClick={() => setActive(i)}
+              className={`h-1 min-h-[4px] flex-1 transition-colors md:h-0.5 ${i <= safeActive ? 'bg-accent' : 'bg-border-on-dark'} ${i === safeActive ? 'ring-1 ring-accent/40' : ''}`}
+              title={s.title}
+            />
+          ))}
+        </div>
 
-          <div className="relative flex flex-col justify-center max-lg:order-1">
-            <div className="mb-8 hidden gap-2 lg:flex" role="tablist" aria-label="Services">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <div className="max-lg:relative max-lg:left-1/2 max-lg:w-screen max-lg:max-w-[100vw] max-lg:-translate-x-1/2 lg:order-1">
+            <img
+              src={current.image}
+              alt={current.title}
+              className="mx-auto block h-auto w-full max-w-full object-contain object-center py-2 lg:hidden"
+              loading="eager"
+              decoding="async"
+            />
+            <div className="relative hidden aspect-[16/10] w-full overflow-hidden border border-border-on-dark bg-ink-soft lg:block">
               {services.map((s, i) => (
-                <button
+                <img
                   key={s.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  onClick={() => setActive(i)}
-                  className={`h-0.5 flex-1 transition-colors ${i <= active ? 'bg-accent' : 'bg-border-on-dark'} ${i === active ? 'ring-1 ring-accent/40' : ''}`}
-                  title={s.title}
+                  src={s.image}
+                  alt={s.title}
+                  className={`absolute inset-0 m-auto max-h-[92%] max-w-[96%] object-contain object-center transition-opacity duration-500 ${i === safeActive ? 'opacity-100' : 'opacity-0'}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                 />
               ))}
             </div>
+          </div>
 
-            <div className="lg:min-h-[280px]" role="tabpanel">
+          <div className="flex flex-col justify-center lg:order-2">
+            <div className="min-h-[200px] lg:min-h-[280px]" role="tabpanel">
               <p className="text-sm text-[#bababa]">
-                {String(active + 1).padStart(2, '0')}
+                {String(safeActive + 1).padStart(2, '0')}
               </p>
               <h3 className="text-heading-3 mt-2">{current.title}</h3>
-              <p className="mt-4 max-w-md text-[#bababa]">{current.body}</p>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#bababa] md:text-base">
+                {current.body}
+              </p>
             </div>
 
             <Link
               to="/services"
-              className="text-nav mt-10 inline-flex text-accent hover:underline"
+              className="text-nav mt-8 inline-flex text-accent hover:underline md:mt-10"
             >
               View all services →
             </Link>
-          </div>
-        </div>
 
-        <div className="mt-10 space-y-4 lg:hidden">
-          {services.map((s, i) => (
-            <details
-              key={s.title}
-              className="border border-border-on-dark p-4"
-              onToggle={(e) => {
-                if ((e.target as HTMLDetailsElement).open) setActive(i)
-              }}
-            >
-              <summary className="cursor-pointer text-lg font-medium">{s.title}</summary>
-              <p className="mt-3 text-sm text-[#bababa]">{s.body}</p>
-            </details>
-          ))}
+            <div className="mt-6 flex flex-wrap gap-2 lg:hidden">
+              {services.map((s, i) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                    i === safeActive
+                      ? 'border-accent bg-accent/15 text-surface'
+                      : 'border-border-on-dark text-[#bababa]'
+                  }`}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
