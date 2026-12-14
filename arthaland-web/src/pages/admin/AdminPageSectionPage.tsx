@@ -16,6 +16,7 @@ import {
   updatePageSection,
   upsertPageSection,
 } from '../../lib/cms/pagesApi'
+import { clearPageSectionsCache } from '../../lib/cms/pageContentSessionCache'
 import { uploadMediaWithMetadata, mediaPublicUrl } from '../../lib/cms/mediaUpload'
 
 type SectionContent = {
@@ -83,6 +84,7 @@ export function AdminPageSectionPage() {
         })
         setSectionId(id)
       }
+      clearPageSectionsCache(slug)
       setMessage('Saved — your changes are live on the website. Refresh the public page to see them.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed')

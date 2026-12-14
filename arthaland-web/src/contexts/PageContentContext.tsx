@@ -13,6 +13,11 @@ import {
   type PageSectionContent,
 } from '../config/pageContentRegistry'
 import { buildMergedSectionMap } from '../lib/cms/pageContentMerge'
+import {
+  liveDefaultsForSlug,
+  readPageSectionsCache,
+  writePageSectionsCache,
+} from '../lib/cms/pageContentSessionCache'
 import { fetchPublicPageSections } from '../lib/cms/pagesApi'
 import { pathToPageSlug } from '../lib/cms/routePageSlug'
 import { isSupabaseConfigured } from '../lib/supabase/config'
@@ -27,37 +32,62 @@ type PageContentContextValue = {
 
 const PageContentContext = createContext<PageContentContextValue | null>(null)
 
+function initialCmsState(pageSlug: string | null, cms: boolean) {
+  if (!pageSlug) {
+    return { merged: {}, loadedSlug: null as string | null, ready: true }
+  }
+  if (!cms) {
+    return {
+      merged: liveDefaultsForSlug(pageSlug),
+      loadedSlug: pageSlug,
+      ready: true,
+    }
+  }
+  const cached = readPageSectionsCache(pageSlug)
+  if (cached) {
+    return { merged: cached, loadedSlug: pageSlug, ready: true }
+  }
+  return { merged: {}, loadedSlug: null, ready: false }
+}
+
 export function PageContentProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const cms = isSupabaseConfigured()
   const pageSlug = pathToPageSlug(pathname)
-  const [merged, setMerged] = useState<Record<string, PageSectionContent>>({})
-  const [ready, setReady] = useState(!cms || !pageSlug)
+  type ContentState = {
+    merged: Record<string, PageSectionContent>
+    loadedSlug: string | null
+    ready: boolean
+  }
+  const [state, setState] = useState<ContentState>(() => initialCmsState(pageSlug, cms))
 
   useEffect(() => {
     if (!pageSlug) {
-      setMerged({})
-      setReady(true)
+      setState({ merged: {}, loadedSlug: null, ready: true })
       return
     }
 
-    const defaults = Object.fromEntries(
-      getLivePageSections(pageSlug).map((s) => [s.sectionKey, { ...s.content }]),
-    )
-    setMerged(defaults)
+    const defaults = liveDefaultsForSlug(pageSlug)
 
     if (!cms) {
-      setReady(true)
+      setState({ merged: defaults, loadedSlug: pageSlug, ready: true })
       return
+    }
+
+    const cached = readPageSectionsCache(pageSlug)
+    if (cached) {
+      setState({ merged: cached, loadedSlug: pageSlug, ready: true })
+    } else {
+      setState({ merged: {}, loadedSlug: null, ready: false })
     }
 
     let cancelled = false
-    setReady(false)
     fetchPublicPageSections(pageSlug)
       .then((rows) => {
         if (cancelled) return
-        setMerged(buildMergedSectionMap(pageSlug, rows))
-        setReady(true)
+        const map = buildMergedSectionMap(pageSlug, rows)
+        writePageSectionsCache(pageSlug, map)
+        setState({ merged: map, loadedSlug: pageSlug, ready: true })
         requestAnimationFrame(() => {
           if (cancelled) return
           ScrollTrigger.refresh(false)
@@ -69,8 +99,7 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {
         if (cancelled) return
-        setMerged(defaults)
-        setReady(true)
+        setState({ merged: defaults, loadedSlug: pageSlug, ready: true })
       })
 
     return () => {
@@ -80,25 +109,29 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
 
   const getSection = useCallback(
     (sectionKey: string): PageSectionContent => {
-      if (pageSlug) {
-        const fromMap = merged[sectionKey]
-        if (fromMap) return fromMap
-        const live = getLivePageSections(pageSlug).find((s) => s.sectionKey === sectionKey)
-        return live?.content ?? {}
+      if (!pageSlug) return {}
+      if (state.loadedSlug === pageSlug && state.merged[sectionKey]) {
+        return state.merged[sectionKey]!
       }
-      return {}
+      const live = getLivePageSections(pageSlug).find((s) => s.sectionKey === sectionKey)
+      return live?.content ?? {}
     },
-    [merged, pageSlug],
+    [state.loadedSlug, state.merged, pageSlug],
   )
 
   const value = useMemo(
-    () => ({ pageSlug, ready, getSection }),
-    [pageSlug, ready, getSection],
+    () => ({ pageSlug, ready: state.ready, getSection }),
+    [pageSlug, state.ready, getSection],
   )
 
   return (
     <PageContentContext.Provider value={value}>{children}</PageContentContext.Provider>
   )
+}
+
+export function usePageContentReady(): boolean {
+  const ctx = useContext(PageContentContext)
+  return ctx?.ready ?? true
 }
 
 export function usePageSection(sectionKey: string): PageSectionContent {

@@ -5,7 +5,8 @@ import { FadeInWhenVisible } from '../components/page/FadeInWhenVisible'
 import { PageConsultCta } from '../components/page/PageConsultCta'
 import { SectionImageBlock } from '../components/page/SectionImageBlock'
 import { sectionImages } from '../config/sectionImages'
-import { usePageSection } from '../contexts/PageContentContext'
+import { usePageContentReady, usePageSection } from '../contexts/PageContentContext'
+import { isSupabaseConfigured } from '../lib/supabase/config'
 import { titleToDisplayLines } from '../lib/cms/pageContentMerge'
 
 const serviceSections = [
@@ -47,6 +48,8 @@ const processSteps = [
 ]
 
 export function ServicesPage() {
+  const cmsReady = usePageContentReady()
+  const cms = isSupabaseConfigured()
   const hero = usePageSection('hero')
   const consultation = usePageSection('property-consultation')
   const discovery = usePageSection('development-discovery')
@@ -59,8 +62,9 @@ export function ServicesPage() {
   ])
   const heroSrc = hero.imageUrl ?? sectionImages.servicesHero
   const heroUsesCustomImage = Boolean(hero.imageUrl?.trim())
-  const heroFit =
-    hero.imageObjectFit ?? (heroUsesCustomImage ? 'contain' : 'cover')
+  /** Uploaded marketing banners must not use cover (hides edges) or the pre-CMS stock fallback. */
+  const heroFit = heroUsesCustomImage ? 'contain' : (hero.imageObjectFit ?? 'cover')
+  const heroWaitingForCms = cms && !cmsReady
   const heroPosition = hero.imageObjectPosition ?? 'center center'
   const heroShowsFullGraphic = heroFit === 'contain'
   /** Custom wide graphics already include headline copy — avoid duplicating defaults. */
@@ -83,15 +87,19 @@ export function ServicesPage() {
           heroShowsFullGraphic ? 'min-h-0' : 'min-h-[58vh] md:min-h-[62vh]'
         }`}
       >
-        {heroShowsFullGraphic ? (
+        {heroWaitingForCms ? (
           <div
-            className="relative flex w-full items-center justify-center bg-ink pt-[var(--site-header-h)]"
+            className="bg-ink pt-[var(--site-header-h)]"
             style={{ minHeight: 'calc(100svh - var(--site-header-h))' }}
-          >
+            aria-busy="true"
+            aria-label="Loading services hero"
+          />
+        ) : heroShowsFullGraphic ? (
+          <div className="relative w-full bg-ink pt-[var(--site-header-h)]">
             <img
               src={heroSrc}
               alt=""
-              className="block h-auto max-h-[calc(100svh-var(--site-header-h))] w-full max-w-[100vw] object-contain object-center"
+              className="block h-auto w-full max-h-[calc(100svh-var(--site-header-h))] object-contain object-center"
               style={{ objectPosition: heroPosition }}
               fetchPriority="high"
               decoding="async"
