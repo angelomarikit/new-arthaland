@@ -3,6 +3,7 @@ import { Container } from '../components/ui/Container'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { FadeInWhenVisible } from '../components/page/FadeInWhenVisible'
 import { PageConsultCta } from '../components/page/PageConsultCta'
+import { SectionImageBlock } from '../components/page/SectionImageBlock'
 import { sectionImages } from '../config/sectionImages'
 import { usePageSection } from '../contexts/PageContentContext'
 import { titleToDisplayLines } from '../lib/cms/pageContentMerge'
@@ -63,9 +64,9 @@ export function ServicesPage() {
       <SiteHeader embedded />
       <section className="hero-under-header relative min-h-[58vh] overflow-hidden bg-ink text-surface md:min-h-[62vh]">
         <img
-          src={sectionImages.servicesHero}
+          src={hero.imageUrl ?? sectionImages.servicesHero}
           alt=""
-          className="absolute inset-0 size-full object-cover opacity-45"
+          className="absolute inset-0 size-full object-cover object-center opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/30" />
         <Container className="section-x relative flex min-h-[58vh] flex-col justify-end pb-16 pt-32 md:min-h-[62vh] md:pb-20">
@@ -88,6 +89,9 @@ export function ServicesPage() {
       {serviceSections.map((block, index) => {
         const copy = cmsByBlock[index]!
         const imageSrc = copy.imageUrl ?? block.image
+        const fit = copy.imageObjectFit ?? 'contain'
+        const layout = copy.imageLayout ?? 'sidebar'
+        const position = copy.imageObjectPosition ?? 'center center'
         return (
         <section
           key={block.title}
@@ -106,14 +110,13 @@ export function ServicesPage() {
             <FadeInWhenVisible
               className={`lg:col-span-7 ${block.imageLeft ? 'lg:order-1' : ''}`}
             >
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={imageSrc}
-                  alt=""
-                  className="size-full object-cover"
-                  loading="lazy"
-                />
-              </div>
+              <SectionImageBlock
+                src={imageSrc}
+                alt={copy.title ?? block.title}
+                fit={fit}
+                layout={layout}
+                position={position}
+              />
             </FadeInWhenVisible>
           </Container>
         </section>

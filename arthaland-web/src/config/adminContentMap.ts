@@ -75,7 +75,10 @@ export function homePageEditSections(): AdminSectionLink[] {
       previewHref: '/#gallery',
       help: 'Property marketing tiles — drag to reorder, set links to property pages, Save gallery.',
     },
-    sectionLink('home', 'services-preview'),
+    sectionLink('home', 'services-preview', {
+      previewHref: '/#services',
+      help: 'Heading + four service slides (title, text, image each). Image: 1600×1000 px landscape. Save section.',
+    }),
     sectionLink('home', 'faq', { previewHref: '/#faq' }),
     sectionLink('home', 'inquiry', { previewHref: '/#inquiry' }),
     sectionLink('home', 'closing-cta'),

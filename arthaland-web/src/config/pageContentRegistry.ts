@@ -18,6 +18,8 @@ export type PageSectionContent = {
   imageObjectPosition?: string
   /** sidebar = image beside copy; banner = full width below copy (collages, wide graphics) */
   imageLayout?: 'sidebar' | 'banner'
+  /** Home services dark band — four rotating slides */
+  serviceItems?: { title: string; body: string; imageUrl?: string }[]
   /** Home gallery / lifestyle tiles (stored in cms_page_sections.content JSON) */
   items?: unknown[]
 }
@@ -104,6 +106,7 @@ const homeSections: LivePageSection[] = [
     label: 'Services preview (dark band)',
     sectionType: 'richtext',
     displayOrder: 7,
+    note: 'Edit heading + four service slides (text and image per slide).',
     content: {
       eyebrow: 'Services',
       title: 'Sales-team guidance at every step',

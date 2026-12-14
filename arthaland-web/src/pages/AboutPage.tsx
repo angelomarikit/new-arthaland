@@ -4,6 +4,7 @@ import { Container } from '../components/ui/Container'
 import { Eyebrow } from '../components/ui/Eyebrow'
 import { FadeInWhenVisible } from '../components/page/FadeInWhenVisible'
 import { PageConsultCta } from '../components/page/PageConsultCta'
+import { SectionImageBlock } from '../components/page/SectionImageBlock'
 import { sectionImages } from '../config/sectionImages'
 import { usePageSection } from '../contexts/PageContentContext'
 import { titleToDisplayLines } from '../lib/cms/pageContentMerge'
@@ -40,9 +41,9 @@ export function AboutPage() {
       <SiteHeader embedded />
       <section className="relative min-h-[70vh] overflow-hidden bg-ink text-surface">
         <img
-          src={sectionImages.aboutHero}
+          src={hero.imageUrl ?? sectionImages.aboutHero}
           alt=""
-          className="absolute inset-0 size-full object-cover opacity-50"
+          className="absolute inset-0 size-full object-cover object-center opacity-50"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/25" />
         <Container className="section-x relative flex min-h-[70vh] flex-col justify-end pb-20 pt-32">
@@ -70,23 +71,23 @@ export function AboutPage() {
             </p>
           </FadeInWhenVisible>
           <FadeInWhenVisible>
-            <div className="aspect-[4/5] overflow-hidden lg:aspect-[5/6]">
-              <img
-                src={sectionImages.aboutEditorial}
-                alt=""
-                className="size-full object-cover"
-                loading="lazy"
-              />
-            </div>
+            <SectionImageBlock
+              src={who.imageUrl ?? sectionImages.aboutEditorial}
+              alt={who.title ?? 'Who we are'}
+              fit={who.imageObjectFit ?? 'contain'}
+              layout={who.imageLayout ?? 'sidebar'}
+              position={who.imageObjectPosition ?? 'center center'}
+              sidebarAspect="5/6"
+            />
           </FadeInWhenVisible>
         </Container>
       </section>
 
       <section className="relative overflow-hidden bg-ink py-24 text-surface md:py-32">
         <img
-          src={sectionImages.aboutVision}
+          src={vision.imageUrl ?? sectionImages.aboutVision}
           alt=""
-          className="absolute inset-0 size-full object-cover opacity-35"
+          className="absolute inset-0 size-full object-cover object-center opacity-35"
         />
         <div className="absolute inset-0 bg-ink/55" />
         <Container className="section-x relative max-w-3xl">

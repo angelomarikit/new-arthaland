@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { AdminBreadcrumbs } from '../../components/admin/AdminBreadcrumbs'
+import { AdminHomeServicesPreviewEditor } from '../../components/admin/AdminHomeServicesPreviewEditor'
 import { MediaUploadZone } from '../../components/admin/MediaUploadZone'
+import {
+  formatSectionImageSpecHint,
+  getSectionImageSpec,
+} from '../../config/sectionImageSpecs'
 import {
   formatSectionPreview,
   getLivePageSections,
@@ -22,6 +27,7 @@ type SectionContent = {
   imageObjectFit?: 'cover' | 'contain'
   imageObjectPosition?: string
   imageLayout?: 'sidebar' | 'banner'
+  serviceItems?: { title: string; body: string; imageUrl?: string }[]
 }
 
 export function AdminPageSectionPage() {
@@ -87,6 +93,16 @@ export function AdminPageSectionPage() {
 
   const title = liveSection?.label ?? sectionKey.replace(/-/g, ' ')
   const livePreview = liveSection ? formatSectionPreview(liveSection.content, 400) : null
+  const imageSpec = getSectionImageSpec(slug, sectionKey)
+  const imageSpecHint = formatSectionImageSpecHint(imageSpec)
+  const publicPath =
+    slug === 'home'
+      ? sectionKey === 'services-preview'
+        ? '/#services'
+        : sectionKey === 'introduction'
+          ? '/#introduction'
+          : '/'
+      : `/${slug}`
 
   return (
     <div className="max-w-2xl">
@@ -111,6 +127,14 @@ export function AdminPageSectionPage() {
       <p className="mt-3 text-sm leading-relaxed text-title-muted">
         Fields below start from the live copy. Edit and save to store updates in the CMS.
       </p>
+      <Link
+        to={publicPath}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-block text-sm font-medium underline"
+      >
+        Preview on website →
+      </Link>
 
       <form onSubmit={onSave} className="mt-6 space-y-4 rounded-2xl border border-border bg-surface p-6">
         <label className="block text-sm">
@@ -149,11 +173,19 @@ export function AdminPageSectionPage() {
           />
         </label>
 
+        {slug === 'home' && sectionKey === 'services-preview' ? (
+          <AdminHomeServicesPreviewEditor
+            items={content.serviceItems ?? []}
+            pageSectionId={sectionId || undefined}
+            onChange={(serviceItems) => setContent((c) => ({ ...c, serviceItems }))}
+          />
+        ) : null}
+
         <MediaUploadZone
-          label="Section photo"
+          label={imageSpec.label}
           accept="image"
           previewUrl={content.imageUrl}
-          helperText="Optional — replaces the default section image on the live site when set."
+          helperText={imageSpecHint}
           onUpload={async (file, onProgress) => {
             const media = await uploadMediaWithMetadata({
               file,

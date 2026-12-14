@@ -8,6 +8,7 @@ function hasCmsContent(content: unknown): boolean {
   if (!content || typeof content !== 'object') return false
   const c = content as PageSectionContent
   if (Array.isArray(c.items) && c.items.length > 0) return true
+  if (Array.isArray(c.serviceItems) && c.serviceItems.length > 0) return true
   return [
     c.eyebrow,
     c.title,
@@ -50,6 +51,10 @@ export function mergeSectionContent(
       Array.isArray(cms.items) && cms.items.length > 0
         ? cms.items
         : defaults.items,
+    serviceItems:
+      Array.isArray(cms.serviceItems) && cms.serviceItems.length > 0
+        ? cms.serviceItems
+        : defaults.serviceItems,
   }
 }
 

@@ -1,0 +1,67 @@
+/** Recommended upload sizes shown in admin when editing page sections. */
+export type SectionImageSpec = {
+  label: string
+  /** e.g. "1600 × 1000 px" */
+  pixels: string
+  ratio: string
+  notes: string
+}
+
+const defaultSpec: SectionImageSpec = {
+  label: 'Section photo',
+  pixels: '1600 × 1000 px (or larger)',
+  ratio: '16∶10 landscape',
+  notes: 'Use “Show full image (no crop)” for collages; landscape photos work best.',
+}
+
+const specs: Record<string, SectionImageSpec> = {
+  'home/services-preview': {
+    label: 'Services carousel (home dark band)',
+    pixels: '1600 × 1000 px per slide',
+    ratio: '16∶10 landscape',
+    notes:
+      'One image per tab (Consultation, Development info, Viewings, Buying). Wide photos display without cropping.',
+  },
+  'services/hero': {
+    label: 'Services page hero background',
+    pixels: '1920 × 1080 px min',
+    ratio: '16∶9 landscape',
+    notes: 'Full-bleed banner; edges may crop slightly on mobile — keep subject centered.',
+  },
+  'services/property-consultation': {
+    label: 'Property consultation block',
+    pixels: '1600 × 1000 px',
+    ratio: '16∶10',
+    notes: 'Appears beside text on desktop; use contain for infographics.',
+  },
+  'services/development-discovery': defaultSpec,
+  'services/unit-selection': defaultSpec,
+  'services/viewing-coordination': defaultSpec,
+  'about/hero': {
+    label: 'About page hero',
+    pixels: '1920 × 1080 px min',
+    ratio: '16∶9',
+    notes: 'Background banner; keep key subject in the center third.',
+  },
+  'about/who-we-are': {
+    label: 'Who we are photo',
+    pixels: '1200 × 1500 px or 1600 × 1000 px',
+    ratio: '4∶5 portrait or 16∶10 landscape',
+    notes:
+      'Choose “Beside text” for portraits or “Full width below text” for wide banners. Prefer contain.',
+  },
+  'about/architectural-vision': {
+    label: 'Architectural vision background',
+    pixels: '1920 × 1080 px',
+    ratio: '16∶9',
+    notes: 'Wide atmospheric image; text sits on a dark overlay.',
+  },
+}
+
+export function getSectionImageSpec(pageSlug: string, sectionKey: string): SectionImageSpec {
+  return specs[`${pageSlug}/${sectionKey}`] ?? defaultSpec
+}
+
+export function formatSectionImageSpecHint(spec: SectionImageSpec): string {
+  return `Recommended: ${spec.pixels} (${spec.ratio}). ${spec.notes}`
+}
